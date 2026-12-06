@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم العروسين | مصري & آيـَة</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Free CDN (أيقونات احترافية مجانية) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root {
+      --bg: #0b1320;
+      --surface: #131f33;
+      --surface-hover: #1a2942;
+      --gold: #d4af37;
+      --gold-light: #f3dc8d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #24344d;
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Login View */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 55%);
+    }
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      padding: 36px 28px;
+      border-radius: 20px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .login-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      color: var(--gold-light);
+    }
+
+    /* Inputs & Buttons */
+    input, button { font-family: inherit; }
+    .input-field {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .input-field:focus { border-color: var(--gold); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 11px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #0b1320; }
+    .btn-gold:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .btn-danger:hover { background: var(--red); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-wa { background: rgba(37, 211, 102, 0.16); color: #4ade80; border: 1px solid rgba(37, 211, 102, 0.35); }
+    .btn-wa:hover { background: #25D366; color: #052e16; }
+
+    /* Dashboard Layout */
+    .container { max-width: 1220px; margin: 0 auto; padding: 24px 20px 48px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 { margin: 0; font-size: 1.45rem; color: var(--gold-light); display: flex; align-items: center; gap: 10px; }
+    .brand small { color: var(--muted); font-size: 0.84rem; }
+    .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stat-card h3 { margin: 0; font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+    .stat-card .num { font-size: 2rem; font-weight: 800; color: var(--gold-light); margin-top: 4px; }
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .tab.active {
+      background: var(--gold);
+      color: #0b1320;
+      border-color: var(--gold);
+    }
+    .search-box { position: relative; min-width: 260px; flex: 1; max-width: 340px; }
+    .search-box i { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .search-box input { padding-right: 40px; }
+
+    /* Tables */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: 14px 16px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { background: #0f1929; color: var(--gold-light); font-weight: 700; white-space: nowrap; }
+    tbody tr:hover { background: var(--surface-hover); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-green { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .badge-red { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+    .badge-amber { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+
+    .hidden { display: none !important; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= شاشة تسجيل الدخول ================= -->
+  <div id="loginView" class="login-wrapper">
+    <div class="login-box">
+      <div class="login-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <h2 style="color: var(--gold-light); margin: 0 0 8px;">لوحة تحكم العروسين</h2>
+      <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 22px;">
+        هذه الصفحة محمية لعرض قائمة الحضور والاعتذارات وإدارة التهاني الخاصة بـ (مصري &amp; آيـَة)
+      </p>
+      <form id="loginForm">
+        <input type="password" id="adminKeyInput" class="input-field" placeholder="أدخل مفتاح الإدارة (SecretKey)" required style="margin-bottom: 14px;" />
+        <button type="submit" class="btn btn-gold" style="width: 100%;" id="loginBtn">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>دخول إلى اللوحة</span>
+        </button>
+      </form>
+      <p id="loginError" style="color: #f87171; font-size: 0.86rem; margin-top: 12px;"></p>
+    </div>
+  </div>
+
+  <!-- ================= لوحة التحكم الرئيسية ================= -->
+  <div id="dashboardView" class="container hidden">
+    <header class="topbar">
+      <div class="brand">
+        <h1><i class="fa-solid fa-crown"></i> إدارة دعوة عقد القران — مصري &amp; آيـَة</h1>
+        <small><i class="fa-solid fa-database"></i> متصل مباشرة بقاعدة بيانات SQL Server عبر ASP.NET Core API</small>
+      </div>
+      <div class="topbar-actions">
+        <a id="publicSiteLink" href="#" target="_blank" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> موقع الزوار
+        </a>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportCsv()">
+          <i class="fa-solid fa-file-excel"></i> تصدير Excel
+        </button>
+        <button type="button" class="btn btn-gold btn-sm" onclick="loadAllData(true)">
+          <i class="fa-solid fa-rotate"></i> تحديث
+        </button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="logout()">
+          <i class="fa-solid fa-right-from-bracket"></i> خروج
+        </button>
+      </div>
+    </header>
+
+    <!-- الإحصائيات -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div>
+          <h3>إجمالي الأفراد الحاضرين</h3>
+          <div class="num" id="stGuests">0</div>
+        </div>
+        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <h3>ردود تأكيد الحضور</h3>
+          <div class="num" id="stAttending" style="color: var(--green);">0</div>
+        </div>
+        <div class="stat-icon" style="color: var(--green); background: rgba(16,185,129,0.12);">
+          <i class="fa-solid fa-user-check"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <h3>قائمة الاعتذارات</h3>
+          <div class="num" id="stApologized" style="color: var(--red);">0</div>
+        </div>
+        <div class="stat-icon" style="color: var(--red); background: rgba(239,68,68,0.12);">
+          <i class="fa-solid fa-user-xmark"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <h3>إجمالي التهاني</h3>
+          <div class="num" id="stWishes">0</div>
+        </div>
+        <div class="stat-icon"><i class="fa-solid fa-heart"></i></div>
+      </div>
+    </section>
+
+    <!-- التبويبات والبحث -->
+    <div class="controls-bar">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('attending', this)">
+          <i class="fa-solid fa-circle-check"></i> المؤكدين للحضور
+        </button>
+        <button class="tab" onclick="switchTab('apologized', this)">
+          <i class="fa-solid fa-circle-xmark"></i> المعتذرين
+        </button>
+        <button class="tab" onclick="switchTab('wishes', this)">
+          <i class="fa-solid fa-comments"></i> إدارة التهاني
+        </button>
+      </div>
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" class="input-field" placeholder="بحث بالاسم أو الهاتف أو النص..." oninput="renderCurrentView()" />
+      </div>
+    </div>
+
+    <!-- جدول التأكيدات والاعتذارات -->
+    <div id="rsvpTableWrap" class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>الاسم</th>
+            <th>رقم الهاتف</th>
+            <th>الحالة</th>
+            <th>العدد</th>
+            <th>ملاحظة خاصة</th>
+            <th>تاريخ التسجيل</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="rsvpBody"></tbody>
+      </table>
+    </div>
+
+    <!-- جدول التهاني -->
+    <div id="wishesTableWrap" class="table-card hidden">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>المرسل</th>
+            <th>نص التهنئة</th>
+            <th>الظهور للزوار</th>
+            <th>التاريخ</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="wishesBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="toast"><i class="fa-solid fa-circle-check" style="color: var(--gold);"></i> <span id="toastText"></span></div>
+
+  <script>
+    // =========================================================================
+    // ⚠️ [إعدادات مهمة — يجب مراجعتها وتغييرها بعد الـ Publish]
+    // =========================================================================
+    const ADMIN_CONFIG = {
+      // ⚠️ [تغيير بعد الـ Publish]: استبدل رابط الـ localhost بدومين الـ Back-End الفعلي بعد الرفع
+      // مثال بعد الرفع: "https://api.masry-aya.com/api/admin"
+      API_BASE_URL: "http://aya-masri.runasp.net/api/admin",
+
+      // ⚠️ [تغيير بعد الـ Publish]: ضع رابط موقع الزوار الفعلي بعد الرفع
+      PUBLIC_SITE_URL: "nikah-invitation.html"
+    };
+
+    document.getElementById("publicSiteLink").href = ADMIN_CONFIG.PUBLIC_SITE_URL;
+
+    let adminKey = sessionStorage.getItem("nikah_admin_key") || "";
+    let currentTab = "attending";
+    let cachedRsvps = [];
+    let cachedWishes = [];
+
+    if (adminKey) loadAllData(false);
+
+    async function apiFetch(path, options = {}) {
+      const res = await fetch(`${ADMIN_CONFIG.API_BASE_URL}${path}`, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Key": adminKey,
+          ...(options.headers || {})
+        }
+      });
+      if (res.status === 401) throw new Error("UNAUTHORIZED");
+      if (!res.ok) throw new Error("SERVER_ERROR");
+      return res.status === 204 ? null : res.json();
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("loginBtn");
+      const errEl = document.getElementById("loginError");
+      adminKey = document.getElementById("adminKeyInput").value.trim();
+      errEl.textContent = "";
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...';
+
+      try {
+        await loadAllData(false);
+        sessionStorage.setItem("nikah_admin_key", adminKey);
+      } catch (err) {
+        adminKey = "";
+        errEl.textContent = err.message === "UNAUTHORIZED"
+          ? "مفتاح الإدارة غير صحيح. راجع قيمة SecretKey في appsettings.json."
+          : "تعذر الاتصال بالخادم. تأكد من تشغيل مشروع NikahApi.";
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> <span>دخول إلى اللوحة</span>';
+      }
+    });
+
+    function logout() {
+      sessionStorage.removeItem("nikah_admin_key");
+      location.reload();
+    }
+
+    async function loadAllData(showNotify = false) {
+      const [stats, rsvps, wishes] = await Promise.all([
+        apiFetch("/stats"),
+        apiFetch("/rsvps"),
+        apiFetch("/wishes")
+      ]);
+
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("dashboardView").classList.remove("hidden");
+
+      document.getElementById("stGuests").textContent = stats.totalAttendingGuests;
+      document.getElementById("stAttending").textContent = stats.attendingResponses;
+      document.getElementById("stApologized").textContent = stats.apologizedCount;
+      document.getElementById("stWishes").textContent = stats.totalWishes;
+
+      cachedRsvps = rsvps;
+      cachedWishes = wishes;
+      renderCurrentView();
+      if (showNotify) showToast("تم تحديث البيانات بنجاح");
+    }
+
+    function switchTab(tab, btn) {
+      currentTab = tab;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+
+      const isWishes = tab === "wishes";
+      document.getElementById("rsvpTableWrap").classList.toggle("hidden", isWishes);
+      document.getElementById("wishesTableWrap").classList.toggle("hidden", !isWishes);
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (currentTab === "wishes") {
+        renderWishes(q);
+      } else {
+        renderRsvps(q);
+      }
+    }
+
+    function renderRsvps(q) {
+      const targetStatus = currentTab === "attending" ? "Attending" : "Apologized";
+      const rows = cachedRsvps.filter(r => {
+        if (r.status !== targetStatus) return false;
+        if (!q) return true;
+        return (r.guestName || "").toLowerCase().includes(q)
+            || (r.phoneNumber || "").toLowerCase().includes(q)
+            || (r.privateNote || "").toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById("rsvpBody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:32px;">لا توجد سجلات مطابقة</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r, i) => {
+        const cleanPhone = (r.phoneNumber || "").replace(/[^\d+]/g, "");
+        const waBtn = cleanPhone
+          ? `<a href="https://wa.me/${cleanPhone.replace(/^0/, '20')}" target="_blank" class="btn btn-wa btn-sm" title="تواصل عبر واتساب"><i class="fa-brands fa-whatsapp"></i></a>`
+          : "";
+
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${escapeHtml(r.guestName)}</strong></td>
+            <td dir="ltr" style="text-align:right;">${escapeHtml(r.phoneNumber || "—")}</td>
+            <td>
+              <span class="badge ${r.status === 'Attending' ? 'badge-green' : 'badge-red'}">
+                <i class="fa-solid ${r.status === 'Attending' ? 'fa-check' : 'fa-xmark'}"></i>
+                ${r.status === 'Attending' ? 'حاضر' : 'معتذر'}
+              </span>
+            </td>
+            <td><strong>${r.guestsCount}</strong></td>
+            <td>${escapeHtml(r.privateNote || "—")}</td>
+            <td>${formatDate(r.createdAt)}</td>
+            <td style="display:flex; gap:6px;">
+              ${waBtn}
+              <button class="btn btn-danger btn-sm" onclick="deleteRsvp(${r.id})" title="حذف">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderWishes(q) {
+      const rows = cachedWishes.filter(w => {
+        if (!q) return true;
+        return (w.senderName || "").toLowerCase().includes(q)
+            || (w.message || "").toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById("wishesBody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:32px;">لا توجد تهاني مطابقة</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((w, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${escapeHtml(w.senderName)}</strong></td>
+          <td style="max-width:420px;">${escapeHtml(w.message)}</td>
+          <td>
+            <span class="badge ${w.isVisible ? 'badge-green' : 'badge-amber'}">
+              <i class="fa-solid ${w.isVisible ? 'fa-eye' : 'fa-eye-slash'}"></i>
+              ${w.isVisible ? 'ظاهرة للزوار' : 'مخفية'}
+            </span>
+          </td>
+          <td>${formatDate(w.createdAt)}</td>
+          <td style="display:flex; gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="toggleWish(${w.id})" title="${w.isVisible ? 'إخفاء' : 'إظهار'}">
+              <i class="fa-solid ${w.isVisible ? 'fa-eye-slash' : 'fa-eye'}"></i>
+              ${w.isVisible ? 'إخفاء' : 'إظهار'}
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="deleteWish(${w.id})" title="حذف نهائي">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function deleteRsvp(id) {
+      if (!confirm("هل تريد حذف هذا الرد نهائياً من قاعدة البيانات؟")) return;
+      await apiFetch(`/rsvps/${id}`, { method: "DELETE" });
+      showToast("تم حذف السجل");
+      loadAllData(false);
+    }
+
+    async function toggleWish(id) {
+      await apiFetch(`/wishes/${id}/toggle`, { method: "PATCH" });
+      showToast("تم تحديث حالة ظهور التهنئة");
+      loadAllData(false);
+    }
+
+    async function deleteWish(id) {
+      if (!confirm("هل تريد حذف هذه التهنئة نهائياً؟")) return;
+      await apiFetch(`/wishes/${id}`, { method: "DELETE" });
+      showToast("تم حذف التهنئة");
+      loadAllData(false);
+    }
+
+    function exportCsv() {
+      const headers = ["الاسم,رقم الهاتف,الحالة,العدد,ملاحظة خاصة,تاريخ التسجيل"];
+      const rows = cachedRsvps.map(r =>
+        `"${(r.guestName || '').replace(/"/g, '""')}","${r.phoneNumber || ''}","${r.status === 'Attending' ? 'حاضر' : 'معتذر'}",${r.guestsCount},"${(r.privateNote || '').replace(/"/g, '""')}","${formatDate(r.createdAt)}"`
+      );
+      const blob = new Blob(["\uFEFF" + headers.concat(rows).join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "nikah-masry-aya-rsvps.csv";
+      a.click();
+      showToast("تم تصدير ملف Excel (CSV) بنجاح");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      t.style.display = "flex";
+      setTimeout(() => { t.style.display = "none"; }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[m]));
+    }
+
+    function formatDate(iso) {
+      try { return new Date(iso).toLocaleString("ar-EG"); } catch { return ""; }
+    }
+  </script>
+</body>
+</html>
